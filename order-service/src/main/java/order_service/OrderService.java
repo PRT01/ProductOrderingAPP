@@ -2,14 +2,9 @@ package order_service;
 
 
 
-import com.example.order.client.ProductClient;
-import com.example.order.client.UserClient;
-import com.example.order.entity.Order;
-import com.example.order.repository.OrderRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class OrderService {
@@ -39,4 +34,4 @@ public class OrderService {
         return repo.findAll();
     }
 }
-}
+

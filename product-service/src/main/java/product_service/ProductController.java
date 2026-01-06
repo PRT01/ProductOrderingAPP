@@ -1,20 +1,39 @@
 package product_service;
 
-import org.springframework.web.bind.annotation.GetMapping;
+
+
+
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@RestController
+@RequestMapping("/products")
 public class ProductController {
 
-private final ProductService productService;
+    private final ProductService service;
 
-public ProductController(ProductService productService)
-{
-    this.productService=productService;
-}
+    public ProductController(ProductService service) {
+        this.service = service;
+    }
+
     @GetMapping
-    public List<Product> getAll()
-    {
-      return productService.getALL();
+    public List<Product> getProducts() {
+        return service.getAll();
+    }
+
+    @GetMapping("/{id}")
+    public Product getProduct(@PathVariable Long id) {
+        return service.get(id);
+    }
+
+    @PostMapping
+    public Product create(@RequestBody Product product) {
+        return service.create(product);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
     }
 }
